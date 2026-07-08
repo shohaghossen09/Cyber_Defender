@@ -1,0 +1,452 @@
+     1→## Error Type
+     2→Console Error
+     3→
+     4→## Error Message
+     5→A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+     6→
+     7→- A server/client branch `if (typeof window !== 'undefined')`.
+     8→- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+     9→- Date formatting in a user's locale which doesn't match the server.
+    10→- External changing data without sending a snapshot of it along with the HTML.
+    11→- Invalid HTML tag nesting.
+    12→
+    13→It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+    14→
+    15→https://react.dev/link/hydration-mismatch
+    16→
+    17→  ...
+    18→    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+    19→      <AppDevOverlayErrorBoundary globalError={[...]}>
+    20→        <ReplaySsrOnlyErrors>
+    21→        <DevRootHTTPAccessFallbackBoundary>
+    22→          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+    23→            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+    24→              <RedirectBoundary>
+    25→                <RedirectErrorBoundary router={{...}}>
+    26→                  <Head headCacheNode={{rsc:<Fragment>, ...}}>
+    27→                    <__next_viewport_boundary__>
+    28→                    <MetadataWrapper>
+    29→                      <div
+    30→                        hidden={true}
+    31→-                       bis_skin_checked="1"
+    32→                      >
+    33→                    ...
+    34→                  ...
+    35→                    <body className="geist_a715..." suppressHydrationWarning={true}>
+    36→                      ...
+    37→                        <SegmentViewNode type="page" pagePath="page.tsx">
+    38→                          <SegmentTrieNode>
+    39→                          <ClientPageRoot Component={function CyberDefender} serverProvidedParams={{...}}>
+    40→                            <CyberDefender params={Promise} searchParams={Promise}>
+    41→                              <div className="min-h-scre..." suppressHydrationWarning={true}>
+    42→                                <div
+    43→                                  className="fixed inset-0 cyber-scanline pointer-events-none z-[100] opacity-30"
+    44→-                                 bis_skin_checked="1"
+    45→                                >
+    46→                                <Header stats={{...}} activeTab="dashboard" onTabChange={function bound dispatchSetState}>
+    47→                                  <header className="border-b b...">
+    48→                                    <div
+    49→                                      className="px-4 py-3"
+    50→-                                     bis_skin_checked="1"
+    51→                                    >
+    52→                                      <div
+    53→                                        className="flex items-center justify-between flex-wrap gap-3"
+    54→-                                       bis_skin_checked="1"
+    55→                                      >
+    56→                                        <div
+    57→                                          className="flex items-center gap-3"
+    58→-                                         bis_skin_checked="1"
+    59→                                        >
+    60→                                          <div
+    61→                                            className="relative"
+    62→-                                           bis_skin_checked="1"
+    63→                                          >
+    64→                                            <Shield>
+    65→                                            <div
+    66→                                              className="absolute -inset-1 bg-cyber-cyan/10 rounded-full blur-sm"
+    67→-                                             bis_skin_checked="1"
+    68→                                            >
+    69→                                          <div
+    70→-                                           bis_skin_checked="1"
+    71→                                          >
+    72→                                        <div
+    73→                                          className="flex items-center gap-4 flex-wrap"
+    74→-                                         bis_skin_checked="1"
+    75→                                        >
+    76→                                          <div
+    77→                                            className="hidden sm:flex items-center gap-4 text-[11px]"
+    78→-                                           bis_skin_checked="1"
+    79→                                          >
+    80→                                            <div
+    81→                                              className="flex items-center gap-1.5"
+    82→-                                             bis_skin_checked="1"
+    83→                                            >
+    84→                                            <div
+    85→                                              className="flex items-center gap-1.5"
+    86→-                                             bis_skin_checked="1"
+    87→                                            >
+    88→                                            <div
+    89→                                              className="flex items-center gap-1.5"
+    90→-                                             bis_skin_checked="1"
+    91→                                            >
+    92→                                          <div
+    93→                                            className="flex items-center gap-2"
+    94→-                                           bis_skin_checked="1"
+    95→                                          >
+    96→                                            <ThreatLevelIndicator level="low">
+    97→                                              <div
+    98→                                                className="flex items-center gap-2"
+    99→-                                               bis_skin_checked="1"
+   100→                                              >
+   101→                                                <div
+   102→                                                  className="w-2.5 h-2.5 rounded-full animate-pulse bg-cyber-green"
+   103→                                                  style={{boxShadow:"0 0 8px #0..."}}
+   104→-                                                 bis_skin_checked="1"
+   105→                                                >
+   106→                                                ...
+   107→                                            <div
+   108→                                              className="text-right"
+   109→-                                             bis_skin_checked="1"
+   110→                                            >
+   111→                                              <div
+   112→                                                className="text-[10px] text-slate-500 font-mono opacity-0"
+   113→-                                               bis_skin_checked="1"
+   114→                                              >
+   115→+                                               ----
+   116→                                              <div
+   117→                                                className="text-[10px] text-slate-600 opacity-0"
+   118→-                                               bis_skin_checked="1"
+   119→                                              >
+   120→+                                               ----
+   121→                                      ...
+   122→                                        <TabsProvider scope={undefined} baseId="radix-_R_2..." value="dashboard" ...>
+   123→                                          <Primitive.div dir="ltr" data-orientation="horizontal" data-slot="tabs" ...>
+   124→                                            <div
+   125→                                              dir="ltr"
+   126→                                              data-orientation="horizontal"
+   127→                                              data-slot="tabs"
+   128→                                              className="flex flex-col gap-2 mt-3"
+   129→                                              ref={null}
+   130→-                                             bis_skin_checked="1"
+   131→                                            >
+   132→                                              ...
+   133→                                                <Primitive.div.Slot tabIndex={-1} data-orientation="horizontal" ...>
+   134→                                                  <Primitive.div.SlotClone tabIndex={-1} data-orientation="horizontal" ...>
+   135→                                                    <Primitive.div role="tablist" aria-orientation="horizontal" ...>
+   136→                                                      <div
+   137→                                                        role="tablist"
+   138→                                                        aria-orientation="horizontal"
+   139→                                                        data-slot="tabs-list"
+   140→                                                        className="text-muted-foreground inline-flex items-center bg-t..."
+   141→                                                        tabIndex={-1}
+   142→                                                        data-orientation="horizontal"
+   143→                                                        style={{outline:"none"}}
+   144→                                                        onMouseDown={function handleEvent}
+   145→                                                        onFocus={function handleEvent}
+   146→                                                        onBlur={function handleEvent}
+   147→                                                        ref={function}
+   148→-                                                       bis_skin_checked="1"
+   149→                                                      >
+   150→                                ...
+   151→                                  <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+   152→                                    <div
+   153→                                      style={{opacity:0}}
+   154→                                      ref={function useMotionRef.useCallback}
+   155→-                                     bis_skin_checked="1"
+   156→                                    >
+   157→                                      <CommandCenter stats={{...}} alerts={[...]} scans={[...]}>
+   158→                                        <div
+   159→                                          className="space-y-4 p-4"
+   160→-                                         bis_skin_checked="1"
+   161→                                        >
+   162→                                          <div
+   163→                                            className="grid grid-cols-2 lg:grid-cols-4 gap-3"
+   164→-                                           bis_skin_checked="1"
+   165→                                          >
+   166→                                            <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} ...>
+   167→                                              <div
+   168→                                                style={{opacity:0,transform:"translateY..."}}
+   169→                                                ref={function useMotionRef.useCallback}
+   170→-                                               bis_skin_checked="1"
+   171→                                              >
+   172→                                                <Card className="cyber-card">
+   173→                                                  <div
+   174→                                                    data-slot="card"
+   175→                                                    className="bg-card text-card-foreground flex flex-col gap-6 rounde..."
+   176→-                                                   bis_skin_checked="1"
+   177→                                                  >
+   178→                                                    <CardContent className="p-4">
+   179→                                                      <div
+   180→                                                        data-slot="card-content"
+   181→                                                        className="p-4"
+   182→-                                                       bis_skin_checked="1"
+   183→                                                      >
+   184→                                                        <ScanLine>
+   185→                                                        <div
+   186→                                                          className="text-2xl font-bold tracking-tight"
+   187→-                                                         bis_skin_checked="1"
+   188→                                                        >
+   189→+                                                         0
+   190→                                                        <div
+   191→                                                          className="text-[10px] text-slate-500 tracking-wider mt-1"
+   192→-                                                         bis_skin_checked="1"
+   193→                                                        >
+   194→+                                                         TOTAL SCANS
+   195→                                            <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} ...>
+   196→                                              <div
+   197→                                                style={{opacity:0,transform:"translateY..."}}
+   198→                                                ref={function useMotionRef.useCallback}
+   199→-                                               bis_skin_checked="1"
+   200→                                              >
+   201→                                                <Card className="cyber-card">
+   202→                                                  <div
+   203→                                                    data-slot="card"
+   204→                                                    className="bg-card text-card-foreground flex flex-col gap-6 rounde..."
+   205→-                                                   bis_skin_checked="1"
+   206→                                                  >
+   207→                                                    <CardContent className="p-4">
+   208→                                                      <div
+   209→                                                        data-slot="card-content"
+   210→                                                        className="p-4"
+   211→-                                                       bis_skin_checked="1"
+   212→                                                      >
+   213→                                                        <ShieldAlert>
+   214→                                                        <div
+   215→                                                          className="text-2xl font-bold tracking-tight"
+   216→-                                                         bis_skin_checked="1"
+   217→                                                        >
+   218→+                                                         0
+   219→                                                        <div
+   220→                                                          className="text-[10px] text-slate-500 tracking-wider mt-1"
+   221→-                                                         bis_skin_checked="1"
+   222→                                                        >
+   223→+                                                         THREATS FOUND
+   224→                                            <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} ...>
+   225→                                              <div
+   226→                                                style={{opacity:0,transform:"translateY..."}}
+   227→                                                ref={function useMotionRef.useCallback}
+   228→-                                               bis_skin_checked="1"
+   229→                                              >
+   230→                                                <Card className="cyber-card">
+   231→                                                  <div
+   232→                                                    data-slot="card"
+   233→                                                    className="bg-card text-card-foreground flex flex-col gap-6 rounde..."
+   234→-                                                   bis_skin_checked="1"
+   235→                                                  >
+   236→                                                    <CardContent className="p-4">
+   237→                                                      <div
+   238→                                                        data-slot="card-content"
+   239→                                                        className="p-4"
+   240→-                                                       bis_skin_checked="1"
+   241→                                                      >
+   242→                                                        <Activity>
+   243→                                                        <div
+   244→                                                          className="text-2xl font-bold tracking-tight"
+   245→-                                                         bis_skin_checked="1"
+   246→                                                        >
+   247→+                                                         0/0
+   248→                                                        <div
+   249→                                                          className="text-[10px] text-slate-500 tracking-wider mt-1"
+   250→-                                                         bis_skin_checked="1"
+   251→                                                        >
+   252→+                                                         ENGINE HITS
+   253→                                            <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} ...>
+   254→                                              <div
+   255→                                                style={{opacity:0,transform:"translateY..."}}
+   256→                                                ref={function useMotionRef.useCallback}
+   257→-                                               bis_skin_checked="1"
+   258→                                              >
+   259→                                                <Card className="cyber-card">
+   260→                                                  <div
+   261→                                                    data-slot="card"
+   262→                                                    className="bg-card text-card-foreground flex flex-col gap-6 rounde..."
+   263→-                                                   bis_skin_checked="1"
+   264→                                                  >
+   265→                                                    <CardContent className="p-4">
+   266→                                                      <div
+   267→                                                        data-slot="card-content"
+   268→                                                        className="p-4"
+   269→-                                                       bis_skin_checked="1"
+   270→                                                      >
+   271→                                                        <MonitorDot>
+   272→                                                        <div
+   273→                                                          className="text-2xl font-bold tracking-tight"
+   274→-                                                         bis_skin_checked="1"
+   275→                                                        >
+   276→+                                                         14
+   277→                                                        <div
+   278→                                                          className="text-[10px] text-slate-500 tracking-wider mt-1"
+   279→-                                                         bis_skin_checked="1"
+   280→                                                        >
+   281→+                                                         ACTIVE MONITORS
+   282→                                          <div
+   283→                                            className="grid grid-cols-1 lg:grid-cols-3 gap-4"
+   284→-                                           bis_skin_checked="1"
+   285→                                          >
+   286→                                            <motion.div initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}} ...>
+   287→                                              <div
+   288→                                                className="lg:col-span-2"
+   289→                                                style={{opacity:0,transform:"translateX..."}}
+   290→                                                ref={function useMotionRef.useCallback}
+   291→-                                               bis_skin_checked="1"
+   292→                                              >
+   293→                                                <Card className="cyber-card...">
+   294→                                                  <div
+   295→                                                    data-slot="card"
+   296→                                                    className="bg-card text-card-foreground gap-6 rounded-xl border py..."
+   297→-                                                   bis_skin_checked="1"
+   298→                                                  >
+   299→                                                    <CardHeader className="pb-2 pt-4 ...">
+   300→                                                      <div
+   301→                                                        data-slot="card-header"
+   302→                                                        className="@container/card-header grid auto-rows-min grid-rows..."
+   303→-                                                       bis_skin_checked="1"
+   304→                                                      >
+   305→                                                        <div
+   306→                                                          className="flex items-center justify-between"
+   307→-                                                         bis_skin_checked="1"
+   308→                                                        >
+   309→                                                          <CardTitle className="text-sm fo...">
+   310→                                                            <div
+   311→                                                              data-slot="card-title"
+   312→                                                              className="text-sm font-semibold tracking-wider text-cyb..."
+   313→-                                                             bis_skin_checked="1"
+   314→                                                            >
+   315→                                                          ...
+   316→                                                    <CardContent className="p-0 flex-1...">
+   317→                                                      <div
+   318→                                                        data-slot="card-content"
+   319→                                                        className="p-0 flex-1 overflow-hidden"
+   320→-                                                       bis_skin_checked="1"
+   321→                                                      >
+   322→                                                        ...
+   323→                                                          <ScrollAreaProvider scope={undefined} type="hover" dir="ltr" ...>
+   324→                                                            <Primitive.div dir="ltr" data-slot="scroll-area" ...>
+   325→                                                              <div
+   326→                                                                dir="ltr"
+   327→                                                                data-slot="scroll-area"
+   328→                                                                className="relative h-[460px] cyber-scrollbar"
+   329→                                                                style={{position:"relative", ...}}
+   330→                                                                ref={function}
+   331→-                                                               bis_skin_checked="1"
+   332→                                                              >
+   333→                                                                <ScrollAreaViewport data-slot="scroll-are..." ...>
+   334→                                                                  <style>
+   335→                                                                  <Primitive.div data-radix-scroll-area-viewport="" ...>
+   336→                                                                    <div
+   337→                                                                      data-radix-scroll-area-viewport=""
+   338→                                                                      data-slot="scroll-area-viewport"
+   339→                                                                      className="focus-visible:ring-ring/50 size-full ..."
+   340→                                                                      style={{overflowX:"hidden",overflowY:"hidden"}}
+   341→                                                                      ref={function}
+   342→-                                                                     bis_skin_checked="1"
+   343→                                                                    >
+   344→                                                                      <div
+   345→                                                                        ref={function bound dispatchSetState}
+   346→                                                                        style={{minWidth:"100%",display:"table"}}
+   347→-                                                                       bis_skin_checked="1"
+   348→                                                                      >
+   349→                                                                        <div
+   350→                                                                          className="px-4 space-y-1.5 pb-4"
+   351→-                                                                         bis_skin_checked="1"
+   352→                                                                        >
+   353→                                                                          <div
+   354→                                                                            className="flex flex-col items-center just..."
+   355→-                                                                           bis_skin_checked="1"
+   356→                                                                          >
+   357→                                                                ...
+   358→                                            <motion.div initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} ...>
+   359→                                              <div
+   360→                                                className="space-y-4"
+   361→                                                style={{opacity:0,transform:"translateX..."}}
+   362→                                                ref={function useMotionRef.useCallback}
+   363→-                                               bis_skin_checked="1"
+   364→                                              >
+   365→                                                <Card className="cyber-card">
+   366→                                                  <div
+   367→                                                    data-slot="card"
+   368→                                                    className="bg-card text-card-foreground flex flex-col gap-6 rounde..."
+   369→-                                                   bis_skin_checked="1"
+   370→                                                  >
+   371→                                                    <CardContent className="p-4">
+   372→                                                      <div
+   373→                                                        data-slot="card-content"
+   374→                                                        className="p-4"
+   375→-                                                       bis_skin_checked="1"
+   376→                                                      >
+   377→                                                        <CardTitle className="text-sm fo...">
+   378→                                                          <div
+   379→                                                            data-slot="card-title"
+   380→                                                            className="text-sm font-semibold tracking-wider text-cyber..."
+   381→-                                                           bis_skin_checked="1"
+   382→                                                          >
+   383→                                                        <div
+   384→                                                          className="flex justify-center mb-4"
+   385→-                                                         bis_skin_checked="1"
+   386→                                                        >
+   387→                                                          <ScoreRing score={10} size={140} label="Overall Score">
+   388→                                                            <div
+   389→                                                              className="relative inline-flex items-center justify-center"
+   390→-                                                             bis_skin_checked="1"
+   391→                                                            >
+   392→                                                              <svg>
+   393→                                                              <div
+   394→                                                                className="absolute flex flex-col items-center"
+   395→-                                                               bis_skin_checked="1"
+   396→                                                              >
+   397→                                                        ...
+   398→                                                <Card className="cyber-card">
+   399→                                                  <div
+   400→                                                    data-slot="card"
+   401→                                                    className="bg-card text-card-foreground flex flex-col gap-6 rounde..."
+   402→-                                                   bis_skin_checked="1"
+   403→                                                  >
+   404→                                                    <CardContent className="p-4">
+   405→                                                      <div
+   406→                                                        data-slot="card-content"
+   407→                                                        className="p-4"
+   408→-                                                       bis_skin_checked="1"
+   409→                                                      >
+   410→                                                        <CardTitle className="text-sm fo...">
+   411→                                                          <div
+   412→                                                            data-slot="card-title"
+   413→                                                            className="text-sm font-semibold tracking-wider text-cyber..."
+   414→-                                                           bis_skin_checked="1"
+   415→                                                          >
+   416→                                                        ...
+   417→                                <Footer>
+   418→                                  <footer className="border-t b...">
+   419→                                    <div
+   420→                                      className="px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-..."
+   421→-                                     bis_skin_checked="1"
+   422→                                    >
+   423→                                      <div
+   424→                                        className="flex items-center gap-2"
+   425→-                                       bis_skin_checked="1"
+   426→                                      >
+   427→                                      <div
+   428→                                        className="flex items-center gap-3"
+   429→-                                       bis_skin_checked="1"
+   430→                                      >
+   431→                        ...
+   432→                      ...
+   433→                        <_c>
+   434→                          <ToastViewport ref={null} className="fixed top-...">
+   435→                            <DismissableLayerBranch ref={{current:null}} role="region" aria-label="Notificati..." ...>
+   436→                              <Primitive.div role="region" aria-label="Notificati..." tabIndex={-1} style={{...}} ...>
+   437→                                <div
+   438→                                  role="region"
+   439→                                  aria-label="Notifications (F8)"
+   440→                                  tabIndex={-1}
+   441→                                  style={{pointerEvents:"none"}}
+   442→                                  ref={function}
+   443→-                                 bis_skin_checked="1"
+   444→                                >
+   445→                  ...
+   446→
+   447→
+   448→
+   449→    at div (<anonymous>:null:null)
+   450→
+   451→Next.js version: 16.1.3 (Turbopack)
+   452→

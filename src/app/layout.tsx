@@ -33,38 +33,46 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){
-              var BIS_ATTRS = ['bis_size','bis_status','bis_frame_id','bis_body_id','bis_chainid','bis_depth','bis_skin_checked'];
-              function strip(el) {
-                if (!el || el.nodeType !== 1) return;
-                for (var i = 0; i < BIS_ATTRS.length; i++) el.removeAttribute(BIS_ATTRS[i]);
-                var attrs = el.attributes;
-                if (attrs) {
-                  for (var j = attrs.length - 1; j >= 0; j--) {
-                    var n = attrs[j].name;
-                    if (n.indexOf('__processed_') === 0 || n.indexOf('bis_') === 0) el.removeAttribute(n);
-                  }
-                }
+              function isBlocked(n){return n&&(n.indexOf('bis_')===0||n.indexOf('__processed_')===0||n.indexOf('data-bis-')===0)}
+              var origSet=Element.prototype.setAttribute;
+              Element.prototype.setAttribute=function(n,v){
+                if(isBlocked(n))return;
+                return origSet.call(this,n,v);
+              };
+              var origSetNS=Element.prototype.setAttributeNS;
+              if(origSetNS)Element.prototype.setAttributeNS=function(ns,n,v){
+                if(isBlocked(n))return;
+                return origSetNS.call(this,ns,n,v);
+              };
+              var origSetNode=Element.prototype.setAttributeNode;
+              if(origSetNode)Element.prototype.setAttributeNode=function(a){
+                if(a&&isBlocked(a.name))return;
+                return origSetNode.call(this,a);
+              };
+              var origSetNodeNS=Element.prototype.setAttributeNodeNS;
+              if(origSetNodeNS)Element.prototype.setAttributeNodeNS=function(a){
+                if(a&&isBlocked(a.name))return;
+                return origSetNodeNS.call(this,a);
+              };
+              function strip(el){
+                if(!el||el.nodeType!==1)return;
+                var a=el.attributes;
+                if(a){for(var j=a.length-1;j>=0;j--){var n=a[j].name;if(isBlocked(n))el.removeAttribute(n);}}
               }
-              function scan(root) {
-                var els = root.querySelectorAll ? root.querySelectorAll('*') : [];
-                for (var i = 0; i < els.length; i++) strip(els[i]);
-                strip(root);
+              function scan(r){
+                var els=r.querySelectorAll?r.querySelectorAll('*'):[];
+                for(var i=0;i<els.length;i++)strip(els[i]);
+                strip(r);
               }
-              scan(document.documentElement);
-              scan(document.head);
-              scan(document.body);
-              var mo = new MutationObserver(function(mutations) {
-                for (var m = 0; m < mutations.length; m++) {
-                  if (mutations[m].type === 'attributes') strip(mutations[m].target);
-                  if (mutations[m].addedNodes) {
-                    for (var n = 0; n < mutations[m].addedNodes.length; n++) {
-                      var node = mutations[m].addedNodes[n];
-                      if (node.nodeType === 1) { strip(node); scan(node); }
-                    }
-                  }
+              if(document.documentElement){scan(document.documentElement);scan(document.head);scan(document.body);}
+              var mo=new MutationObserver(function(ms){
+                for(var m=0;m<ms.length;m++){
+                  if(ms[m].type==='attributes')strip(ms[m].target);
+                  if(ms[m].addedNodes){for(var n=0;n<ms[m].addedNodes.length;n++){var nd=ms[m].addedNodes[n];if(nd.nodeType===1){strip(nd);scan(nd);}}}
                 }
               });
-              if (document.documentElement) mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+              if(document.documentElement)mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true});
+              document.addEventListener('DOMContentLoaded',function(){scan(document.documentElement);scan(document.head);scan(document.body);});
             })();`,
           }}
         />

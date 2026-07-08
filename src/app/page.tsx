@@ -2059,8 +2059,13 @@ export default function CyberDefender() {
   const [monitorActive, setMonitorActive] = useState(true);
   const [stats, setStats] = useState<SystemStats>({
     threatsBlocked: 0, scansToday: 0, activeMonitors: 14, networkPackets: 0,
-    startTime: Date.now(), threatLevel: "low",
+    startTime: 0, threatLevel: "low",
   });
+
+  // Set startTime on mount to avoid hydration mismatch
+  useEffect(() => {
+    setStats(s => ({ ...s, startTime: Date.now() }));
+  }, []);
 
   // Keep uptime ticking
   useEffect(() => {
