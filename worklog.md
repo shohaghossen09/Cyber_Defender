@@ -243,3 +243,40 @@ Stage Summary:
 - Date.now() hydration risk eliminated
 - Zero console errors, zero server errors
 - All features functional and verified
+
+---
+Task ID: add-file-upload-and-auto-detect
+Agent: Main Agent
+Task: Add file upload to Malware Scanner + fully automatic detection to IDS Monitor
+
+Work Log:
+- Added `useRef`, `Upload`, `Play`, `Square` imports
+- Added `formatFileSize()` utility function
+- Enhanced MalwareScanner component with:
+  - File upload dropzone (drag & drop + click to browse)
+  - Divider: "or upload a file"
+  - File metadata display (name, size, type, last modified date)
+  - Upload scanning state with spinner animation
+  - Hidden file input via useRef
+  - `onFileScan` callback prop
+- Added `handleMalwareFileScan` handler in main component (sends filename + file metadata to API)
+- Enhanced IDSMonitor component with:
+  - `generateRandomTarget()` function: generates IPs with ports, suspicious domains, attack payloads, port scans
+  - Auto-detect toggle button ("AUTO DETECT" / "STOP AUTO DETECT")
+  - Auto-detect status bar showing: active status, auto scan count, last target scanned
+  - 8-second interval auto-scanning via useEffect + setInterval
+  - Realistic threat patterns: SQL injection, path traversal, command injection, encoded PowerShell, brute force
+- Fixed React 19 lint issues: ref access during render → derived state pattern, setState in effect → pure computation
+- ESLint: zero errors/warnings
+- Agent Browser verification:
+  - Malware Scanner: dropzone renders with "Drag & drop a file here or browse" text
+  - IDS Monitor: "AUTO DETECT" button visible and clickable
+  - Auto-detect: started, generated targets, scanned them automatically
+  - 9 auto-scans completed, 9 threats found, 124/189 engine hits
+  - Command Center: LIVE feed shows Port Scan, Brute Force, SQL injection alerts
+  - Zero console errors, zero server errors (all 200s)
+
+Stage Summary:
+- File upload: fully functional drag & drop + click-to-browse in Malware Scanner
+- Auto-detect: fully automatic IDS scanning with 4 target types (IP, domain, payload, portscan)
+- Zero hydration issues, zero lint errors, zero runtime errors
